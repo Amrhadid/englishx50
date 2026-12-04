@@ -1,5 +1,6 @@
+import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { UI, toArabicDigits } from '../lib/theme'
+import { UI } from '../lib/theme'
 import { TERMS, SUBSCRIBE_REASONS, DONT_SUBSCRIBE_REASONS } from '../lib/terms'
 import SiteHeader from '../components/SiteHeader'
 import SiteFooter from '../components/SiteFooter'
@@ -25,39 +26,42 @@ export default function Terms() {
           بالاشتراك في التحدي أنت توافق على البنود التالية — اقرأها كاملة قبل ما تشترك.
         </p>
 
-        <ol className="mt-12 flex flex-col gap-3">
-          {TERMS.map((t, i) => (
-            <li
-              key={i}
-              className="flex gap-4 rounded-[18px] border p-5"
-              style={{ borderColor: UI.line, backgroundColor: UI.sand }}
-            >
-              <span
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[13px] font-black"
-                style={{ backgroundColor: UI.pink, color: UI.ink }}
-              >
-                {toArabicDigits(i + 1)}
-              </span>
-              <span className="text-[16px] leading-relaxed" style={{ color: UI.ink }}>
-                {t}
-              </span>
-            </li>
-          ))}
-        </ol>
+        <div className="mt-10 rounded-[20px] border p-6 sm:p-8" style={{ borderColor: UI.line }}>
+          <ul className="flex flex-col gap-3">
+            {TERMS.map((t, i) => (
+              <Bullet key={i}>{t}</Bullet>
+            ))}
+          </ul>
 
-        <div className="mt-12 grid gap-4 sm:grid-cols-2">
-          <ReasonCard title="اشترك لو..." items={SUBSCRIBE_REASONS} bullet="✓" />
-          <ReasonCard title="متشتركش لو..." items={DONT_SUBSCRIBE_REASONS} bullet="✕" />
+          <h2 className="mt-8 text-[20px] font-black tracking-tight" style={{ color: '#0F9D58' }}>
+            اشترك لو...
+          </h2>
+          <ul className="mt-3 flex flex-col gap-3">
+            {SUBSCRIBE_REASONS.map((item, i) => (
+              <Bullet key={i}>{item}</Bullet>
+            ))}
+          </ul>
+
+          <h2 className="mt-8 text-[20px] font-black tracking-tight" style={{ color: '#D93025' }}>
+            متشتركش لو...
+          </h2>
+          <ul className="mt-3 flex flex-col gap-3">
+            {DONT_SUBSCRIBE_REASONS.map((item, i) => (
+              <Bullet key={i}>{item}</Bullet>
+            ))}
+          </ul>
         </div>
 
-        <Link
-          to="/join"
-          className="mt-12 flex items-center justify-center gap-2 rounded-[14px] px-6 py-4 text-[18px] font-bold transition hover:brightness-95"
-          style={{ backgroundColor: UI.pink, color: UI.ink }}
-        >
-          انضم للتحدي
-          <span aria-hidden="true">←</span>
-        </Link>
+        <div className="mt-10 flex justify-center">
+          <Link
+            to="/join"
+            className="inline-flex items-center gap-2 rounded-full px-9 py-3.5 text-[17px] font-bold transition hover:brightness-95"
+            style={{ backgroundColor: UI.pink, color: UI.ink }}
+          >
+            انضم للتحدي
+            <span aria-hidden="true">←</span>
+          </Link>
+        </div>
       </main>
 
       <SiteFooter />
@@ -65,25 +69,16 @@ export default function Terms() {
   )
 }
 
-function ReasonCard({ title, items, bullet }: { title: string; items: string[]; bullet: string }) {
+/** One line of the list: a pink dot and the text, no numbers. */
+function Bullet({ children }: { children: ReactNode }) {
   return (
-    <div className="rounded-[20px] border p-6" style={{ borderColor: UI.line }}>
-      <h2 className="mb-5 text-[22px] font-black tracking-tight" style={{ color: UI.ink }}>
-        {title}
-      </h2>
-      <ul className="flex flex-col gap-3">
-        {items.map((item, i) => (
-          <li key={i} className="flex gap-3 text-[15px] leading-relaxed" style={{ color: UI.muted }}>
-            <span
-              className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-black"
-              style={{ backgroundColor: UI.pinkSoft, color: UI.pinkInk }}
-            >
-              {bullet}
-            </span>
-            <span>{item}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <li className="flex gap-3 text-[16px] leading-relaxed" style={{ color: UI.ink }}>
+      <span
+        className="mt-[10px] h-[6px] w-[6px] shrink-0 rounded-full"
+        style={{ backgroundColor: UI.pinkInk }}
+        aria-hidden="true"
+      />
+      <span>{children}</span>
+    </li>
   )
 }
